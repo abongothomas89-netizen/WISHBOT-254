@@ -1,0 +1,25 @@
+[Unit]
+Description=WISHBOT WhatsApp assistant
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=wishbot
+Group=wishbot
+WorkingDirectory=/opt/wishbot
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/wishbot/.env
+ExecStart=/usr/bin/node --no-warnings src/index.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/wishbot
+
+[Install]
+WantedBy=multi-user.target
